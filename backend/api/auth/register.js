@@ -5,8 +5,8 @@ const crypto = require('crypto');
 
 router.post('/', async (req, res) => {
     try {
-        const username = req.query.username;
-        const password = req.query.password;
+        const username = req.body.username;
+        const password = req.body.password;
 
         let user = await User.findOne({ username: username });
 
@@ -15,9 +15,9 @@ router.post('/', async (req, res) => {
         }
 
         // NOTE(alex): unique salt per password
-        salt = crypto.randomBytes(16).toString("hex");
-        passwordHash = crypto.pbkdf2Sync(password, salt, 1000, 64, "sha512").toString("hex");
-        token = crypto.randomBytes(32).toString("hex");
+        const salt = crypto.randomBytes(16).toString("hex");
+        const passwordHash = crypto.pbkdf2Sync(password, salt, 1000, 64, "sha512").toString("hex");
+        const token = crypto.randomBytes(32).toString("hex");
 
         user = new User({username: username, password: passwordHash, salt: salt, token: token})
         await user.save();

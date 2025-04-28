@@ -5,8 +5,8 @@ const crypto = require('crypto');
 
 router.post('/', async (req, res) => {
     try {
-        const username = req.query.username;
-        const password = req.query.password;
+        const username = req.body.username;
+        const password = req.body.password;
 
         const user = await User.findOne({ username: username });
 

@@ -1,11 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const Recipe = require('../../models/Recipe');
-import { verifyUserSession } from '../middleware/auth.js';
 const crypto = require('crypto');
 
 //create a new recipe
-router.post('/', verifyUserSession, async (req, res) => {
+router.post('/', async (req, res) => {
     try {
          //NOTE(zack): create a new recipe
         const title = req.body.title;
@@ -21,3 +20,5 @@ router.post('/', verifyUserSession, async (req, res) => {
         res.status(500).json({ message: err.message });
     }
 });
+
+module.exports = router;

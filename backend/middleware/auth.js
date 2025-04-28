@@ -1,3 +1,4 @@
+const User = "../models/User";
 
 
 function verifyUserSession(req, res, next) {
@@ -12,4 +13,4 @@ function verifyUserSession(req, res, next) {
     // for backend routes
 }
 
-module.exports = verifyUserSession
+module.exports = verifyUserSession 
