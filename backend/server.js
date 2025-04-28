@@ -13,7 +13,10 @@ app.use(cookieParser());
 app.use('/api/auth/login', require('./api/auth/login'));
 app.use('/api/auth/register', require('./api/auth/register'));
 
-app.use('/api/recipes', require('./api/recipes'));
+app.use('/api/fetch/recipes', require('./api/fetch/recipes.js'));
+app.use('/api/fetch/user', require('./api/fetch/user.js'));
+
+app.use('/api/create/recipe', require('./api/create/recipe.js'));
 
 // NOTE(alex): all endpoints beyond this function call will require a user session
 app.use(auth);
