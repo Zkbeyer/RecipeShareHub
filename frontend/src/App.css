@@ -1,38 +1,41 @@
-.App {
-  text-align: center;
+.custom-navbar {
+  background: linear-gradient(90deg, #004aad, #5de0e6) !important;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.navbar-brand {
+  font-weight: bold;
+  color: white !important;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.custom-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.custom-navbar .nav-link:hover {
+  color: white !important;
+}
+
+.btn-signup {
+  background-color: #004aad;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.btn-signup:hover {
+  background-color: #F78C00;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.btn-primary {
+  background-color: #004aad;
+  border-color: #004aad;
+}
+
+.btn-primary:hover {
+  background-color: #F78C00;
+  border-color: #F78C00;
+}
+
+.recipe-detail-img {
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
 }
