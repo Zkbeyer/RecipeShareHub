@@ -14,6 +14,7 @@ router.delete('/', async (req, res) => {
         await Recipe.deleteOne({uniqueID: ID});
         res.json({ message: "Recipe deleted" });
     } catch (err) {
+        console.error("An exception occurred:\n" + error)
         res.status(500).json({ message: err.message });
     }
 });

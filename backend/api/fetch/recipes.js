@@ -8,6 +8,7 @@ router.get('/', async (req, res) => {
         const recipes = await Recipe.find(); // NOTE(zack): find all recipes
         res.json(recipes);
     } catch (err) {
+        console.error("An exception occurred:\n" + error)
         res.status(500).json({ message: err.message });
     }
 });

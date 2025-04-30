@@ -12,6 +12,7 @@ router.post('/', async (req, res) => {
 
         if (user == null) {
             res.status(403).json({ message: 'User not found' });
+            return
         }
 
         // NOTE(alex): derive the password hash from the user's unique salt
@@ -19,6 +20,7 @@ router.post('/', async (req, res) => {
 
         if (user.password != passwordHash) {
             res.status(403).json({ message: 'Password mismatch' });
+            return
         }
 
         res.cookie("auth", user.token, { 
@@ -30,6 +32,7 @@ router.post('/', async (req, res) => {
         // NOTE(alex): we don't send anything back because the token is placed within a cookie
         res.status(200).json();
     } catch (err) {
+        console.error("An exception occurred:\n" + error)
         res.status(403).json({ message: err.message });
     }
 });

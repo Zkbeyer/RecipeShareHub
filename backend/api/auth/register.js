@@ -12,6 +12,7 @@ router.post('/', async (req, res) => {
 
         if (user != null) {
             res.status(500).json({ message: 'User already exists' });
+            return
         }
 
         // NOTE(alex): unique salt per password
@@ -30,6 +31,7 @@ router.post('/', async (req, res) => {
 
         res.status(200);
     } catch (err) {
+        console.error("An exception occurred:\n" + error)
         res.status(500).json({ message: err.message });
     }
 });

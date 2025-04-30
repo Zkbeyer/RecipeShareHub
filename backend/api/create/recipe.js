@@ -17,6 +17,7 @@ router.post('/', async (req, res) => {
         await recipe.save();
         res.json(recipe);
     } catch (err) {
+        console.error("An exception occurred:\n" + error)
         res.status(500).json({ message: err.message });
     }
 });
