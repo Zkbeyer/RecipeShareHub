@@ -29,6 +29,7 @@ app.use('/api/fetch/user', require('./api/fetch/user.js'));
 
 app.use('/api/create/recipe', require('./api/create/recipe'));
 app.use('/api/delete/recipe', require('./api/delete/recipe.js'));
+app.use('/api/update/recipe', require('./api/update/recipe.js'));
 
 mongoose.connect(process.env.MONGO_URI)
 .then(() => {
