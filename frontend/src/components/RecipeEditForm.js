@@ -22,7 +22,7 @@ function RecipeEditForm() {
     e.preventDefault();
 
     try {
-      const response = await fetch(`${process.env.BACKEND_URL}/api/update/recipe`, {
+      const response = await fetch(`${process.env.BACKEND_URL || ""}/api/update/recipe`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',

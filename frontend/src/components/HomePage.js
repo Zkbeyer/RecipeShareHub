@@ -6,7 +6,7 @@ function HomePage() {
   const [filter, setFilter] = useState('');
 
   useEffect(() => {
-    fetch(`${process.env.BACKEND_URL}/api/fetch/recipes`, {
+    fetch(`${process.env.BACKEND_URL || ""}/api/fetch/recipes`, {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' },
     })

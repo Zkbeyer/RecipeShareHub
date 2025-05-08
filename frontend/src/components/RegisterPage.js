@@ -17,7 +17,7 @@ function RegisterPage({ setUser }) {
     }
 
     try {
-      const response = await fetch(`${process.env.BACKEND_URL}/api/auth/register`, {
+      const response = await fetch(`${process.env.BACKEND_URL || ""}/api/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -25,7 +25,7 @@ function RegisterPage({ setUser }) {
       });
 
       if (response.ok) {
-        const userResponse = await fetch(`${process.env.BACKEND_URL}/api/fetch/user`, {
+        const userResponse = await fetch(`${process.env.BACKEND_URL || ""}/api/fetch/user`, {
           method: 'GET',
           credentials: 'include',
         });
