@@ -8,6 +8,7 @@ import Navbar from './components/Navbar';
 import RecipeForm from './components/RecipeForm';
 import RecipeDetail from './components/RecipeDetail';
 import UserDashboard from './components/UserDashboard';
+import RecipeEditForm from './components/RecipeEditForm';
 
 function App() {
   const [user, setUser] = useState(null);
@@ -44,6 +45,7 @@ function App() {
         <Route path="/create" element={user ? <RecipeForm user={user} /> : <Navigate to="/login" />} />
         <Route path="/detail/:id" element={<RecipeDetail />} />
         <Route path="/dashboard" element={user ? <UserDashboard user={user} /> : <Navigate to="/login" />} />
+        <Route path="/edit/:id" element={user ? <RecipeEditForm /> : <Navigate to="/login" />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </Router>
