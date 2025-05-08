@@ -75,6 +75,12 @@ function UserDashboard({ user }) {
                       View
                     </button>
                     <button
+                      className="btn btn-sm btn-outline-secondary"
+                      onClick={() => navigate(`/edit/${recipe.uniqueID}`, { state: { recipe } })}
+                    >
+                      Edit
+                    </button>
+                    <button
                       className="btn btn-sm btn-outline-danger"
                       onClick={() => handleDelete(recipe)}
                     >

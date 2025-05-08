@@ -22,7 +22,6 @@ function RecipeForm({ user }) {
           ingredients: ingredients.split('\n').map(item => item.trim()).filter(item => item),
           instructions,
           imageURL,
-          createdBy: user._id,
         }),
       });
 
