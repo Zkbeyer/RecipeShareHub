@@ -6,7 +6,7 @@ function UserDashboard({ user }) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`${process.env.BACKEND_URL || ""}/api/fetch/user`, {
+    fetch(`${process.env.REACT_APP_BACKEND_URL || ""}/api/fetch/user`, {
       method: 'GET',
       credentials: 'include',
       headers: {
@@ -24,7 +24,7 @@ function UserDashboard({ user }) {
 
   const handleDelete = async (recipe) => {
     try {
-      const response = await fetch(`${process.env.BACKEND_URL || ""}/api/delete/recipe`, {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL || ""}/api/delete/recipe`, {
         method: 'DELETE',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },

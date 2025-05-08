@@ -14,7 +14,7 @@ function App() {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    fetch(`${process.env.BACKEND_URL || ""}/api/fetch/user`, {
+    fetch(`${process.env.REACT_APP_BACKEND_URL || ""}/api/fetch/user`, {
       method: 'GET',
       credentials: 'include',
       headers: {
