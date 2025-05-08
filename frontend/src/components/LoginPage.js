@@ -10,7 +10,7 @@ function LoginPage({ setUser }) {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await fetch(`${process.env.BACKEND_URL}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -18,7 +18,7 @@ function LoginPage({ setUser }) {
       });
 
       if (response.ok) {
-        const userResponse = await fetch('/api/fetch/user', {
+        const userResponse = await fetch(`${process.env.BACKEND_URL}/api/fetch/user`, {
           method: 'GET',
           credentials: 'include',
         });

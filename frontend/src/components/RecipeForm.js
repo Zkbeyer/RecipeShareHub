@@ -13,7 +13,7 @@ function RecipeForm({ user }) {
     e.preventDefault();
 
     try {
-      const response = await fetch('/api/create/recipe', {
+      const response = await fetch(`${process.env.BACKEND_URL}/api/create/recipe`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
