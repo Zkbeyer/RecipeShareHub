@@ -23,10 +23,11 @@ router.post('/', async (req, res) => {
             return
         }
 
-        res.cookie("auth", user.token, { 
+        res.cookie("auth", user.token, {
             httpOnly: true,
             secure: true,
             sameSite: 'none',
+            domain: req.hostname.split('.').length > 1 ? '.' + req.hostname.split('.').slice(-2).join('.') : req.hostname, // NOTE(alex): set domain to the subdomain, extra logic for localhost
             maxAge: 24 * 60 * 60 * 1000 // NOTE(alex): keep the user logged in for 24 hours
         });
 
