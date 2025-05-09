@@ -7,14 +7,14 @@ router.delete('/', async (req, res) => {
     try {
         const ID = req.body.uniqueID;
         console.log(ID);
-        const recipe = await Recipe.findOne({uniqueID: ID});
+        const recipe = await Recipe.findOne({_id: ID});
         if(!recipe){
-            res.status(404).json({message: "No Recipe Found"})
+            return res.status(404).json({message: "No Recipe Found"})
         }
-        await Recipe.deleteOne({uniqueID: ID});
+        await Recipe.deleteOne({_id: ID});
         res.json({ message: "Recipe deleted" });
     } catch (err) {
-        console.error("An exception occurred:\n" + error)
+        console.error("An exception occurred:\n" + err)
         res.status(500).json({ message: err.message });
     }
 });

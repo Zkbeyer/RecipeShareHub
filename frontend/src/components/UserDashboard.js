@@ -28,11 +28,11 @@ function UserDashboard({ user }) {
         method: 'DELETE',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ uniqueID: recipe.uniqueID }),
+        body: JSON.stringify({ uniqueID: recipe._id }),
       });
 
       if (response.ok) {
-        setUserRecipes(userRecipes.filter(r => r.uniqueID !== recipe.uniqueID));
+        setUserRecipes(userRecipes.filter(r => r._id !== recipe._id));
       } else {
         console.error('Failed to delete recipe');
       }
