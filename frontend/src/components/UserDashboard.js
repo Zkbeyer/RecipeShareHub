@@ -6,7 +6,7 @@ function UserDashboard({ user }) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch('/api/fetch/user', {
+    fetch(`${process.env.REACT_APP_BACKEND_URL || ""}/api/fetch/user`, {
       method: 'GET',
       credentials: 'include',
       headers: {
@@ -24,7 +24,7 @@ function UserDashboard({ user }) {
 
   const handleDelete = async (recipe) => {
     try {
-      const response = await fetch('/api/delete/recipe', {
+      const response = await fetch(`${process.env.REACT_APP_BACKEND_URL || ""}/api/delete/recipe`, {
         method: 'DELETE',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -73,6 +73,12 @@ function UserDashboard({ user }) {
                       onClick={() => navigate(`/detail/${recipe.uniqueID}`, { state: { recipe } })}
                     >
                       View
+                    </button>
+                    <button
+                      className="btn btn-sm btn-outline-secondary"
+                      onClick={() => navigate(`/edit/${recipe.uniqueID}`, { state: { recipe } })}
+                    >
+                      Edit
                     </button>
                     <button
                       className="btn btn-sm btn-outline-danger"
