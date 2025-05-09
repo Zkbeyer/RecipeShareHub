@@ -24,12 +24,12 @@ This project was built using [Create React App](https://github.com/facebook/crea
   - Built HomePage, RecipeList, and RecipeDetail components  
   - Handled UI routing and styling
 
-- **Alex Crossen (Member 2)**  
+- **Zack Beyer (Member 2)**  
   *Backend – Express + MongoDB*  
   - Built RESTful API routes for recipe CRUD operations  
   - Developed Recipe model and connected to MongoDB
 
-- **Zack Beyer (Member 3)**  
+- **Alex Crossen (Member 3)**  
   *Authentication and User Management*  
   - Implemented login/register functionality  
   - Built User model and JWT middleware
