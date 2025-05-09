@@ -8,6 +8,7 @@ function HomePage() {
   useEffect(() => {
     fetch(`${process.env.REACT_APP_BACKEND_URL || ""}/api/fetch/recipes`, {
       method: 'GET',
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
     })
       .then(response => response.json())
