@@ -18,7 +18,7 @@ This project was built using [Create React App](https://github.com/facebook/crea
  https://recipesharehub-ziy3.onrender.com/
 
 
-
+## Roles
 - **Alan Zheng (Member 1)**  
   *Frontend – React*  
   - Built HomePage, RecipeList, and RecipeDetail components  
@@ -39,6 +39,9 @@ This project was built using [Create React App](https://github.com/facebook/crea
   - Styled components and help integrated frontend/backend  
   - Created final presentation  
   - Handled deployment and testing
+
+## Presentation    
+Youtube Link Placeholder
 
 ---
 
