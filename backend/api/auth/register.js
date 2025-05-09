@@ -24,7 +24,6 @@ router.post('/', async (req, res) => {
         await user.save();
         
         res.cookie("auth", token, { 
-            httpOnly: true,
             secure: true,
             maxAge: 24 * 60 * 60 * 1000 // NOTE(alex): keep the user logged in for 24 hours
         });
