@@ -41,7 +41,8 @@ This project was built using [Create React App](https://github.com/facebook/crea
   - Handled deployment and testing
 
 ## Presentation    
-Youtube Link Placeholder
+Youtube link 
+https://youtu.be/jlZOPX-jxiQ
 
 ---
 
